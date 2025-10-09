@@ -1,29 +1,23 @@
 <?php
-include("connect.php");
+include("connect.php"); // Make sure this file connects to your DB
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $name = $_POST['name'] ?? '';
-    $email = $_POST['email'] ?? '';
-    $subject = $_POST['subject'] ?? '';
-    $message = $_POST['message'] ?? '';
+// Use POST values safely
+$name = mysqli_real_escape_string($conn, $_POST['name']);
+$email = mysqli_real_escape_string($conn, $_POST['email']);
+$phone = mysqli_real_escape_string($conn, $_POST['phone']);
+$subject = mysqli_real_escape_string($conn, $_POST['subject']);
+$message = mysqli_real_escape_string($conn, $_POST['message']);
 
-    if (!empty($name) && !empty($email) && !empty($subject) && !empty($message)) {
-        $sql = "INSERT INTO contacts (name, email, subject, message)
-                VALUES ('$name', '$email', '$subject', '$message')";
-        
-        if ($conn->query($sql) === TRUE) {
-            echo "<h2 style='color:green;'>✅ Thank you, $name! Your message has been saved successfully.</h2>";
-            echo "<a href='index.html'>Go back</a>";
-        } else {
-            echo "<p style='color:red;'>❌ Error: " . $conn->error . "</p>";
-        }
-    } else {
-        echo "<p style='color:red;'>⚠️ Please fill all fields before submitting.</p>";
-    }
+// Insert into database
+$sql = "INSERT INTO contacts (name, email, phone, subject, message) 
+        VALUES ('$name', '$email', '$phone', '$subject', '$message')";
 
-    $conn->close();
+if ($conn->query($sql) === TRUE) {
+    echo "<h2>Thank you, $name! Your message has been sent successfully.</h2>";
+    echo "<a href='index.html'>Go back</a>";
 } else {
-    echo "<p style='color:red;'>⚠️ Invalid form submission.</p>";
+    echo "Error: " . $sql . "<br>" . $conn->error;
 }
-?>
 
+$conn->close();
+?>
