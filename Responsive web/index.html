@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technology</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+
+<body>
+    <div class="logo">
+        <h1>My Web</h1>
+        <h3>Welcome</h3>
+
+    </div>
+    <div class="navbar" id="mynavbar">
+        <a href="#">HOME</a>
+        <a href="#">DESIGN</a>
+        <div class="dropdown">
+            <button class="dropdownbtn">TUTORIALS</button>
+            <div class="dropdown-list">
+                <a href="#">HTML</a>
+                <a href="#">CSS</a>
+                <a href="#">JAVASCRIPT</a>
+                <a href="#">PHP</a>
+                <a href="#">MY SQL</a>
+                <a href="#">PYTHON</a>
+
+            </div>
+
+        </div>
+        <a href="#">CONTACT US</a>
+        <a href="#">ABOUT US</a>
+        <a href="#" class="ri">LOGIN</a>
+        <a href="#" class="ri">SIGN UP</a>
+        <a href="javascript:void(0);" style="font-size: 15px;" class="icon" onclick="myFunction()">&#9776;</a>
+
+    </div>
+    <div class="cont">
+        <h1>Learn <br><span>Technology</span></h1>
+        <p class="para">Web – Basic Elements: <br>
+            On the simplest level, the Web physically consists of the following components <br> −
+             Your personal computer <br> − This is the PC at which you sit to see the web. <br>
+             A Web browser <br> − A software installed on your PC which helps you to browse the
+            Web. <br>
+             An internet connection br− This is provided by an ISP and connects you to the
+            internet to reach to any Website. <br>
+             A Web server − This is the computer on which a website is hosted. <br>
+             Routers & Switches − They are the combination of software and hardware who
+            take your request and pass to appropriate Web server.</p>
+        <button class="learn"><a href="#">Start now</a>
+        </button>
+    </div>
+    <script>
+        function myFunction() {
+            var x = document.getElementById("mynavbar");
+            if (x.className === "navbar") {
+                x.className += "responsive";
+            }
+            else {
+                x.className = "navbar";
+            }
+        }
+    </script>
+</body>
+
+</html>
